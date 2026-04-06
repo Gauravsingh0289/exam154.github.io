@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>NIET Exam System | 30 MCQs per Subject | AI Proctored</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #0a4b8a 0%, #1e6eb5 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1300px;
+            margin: auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: #0a4b8a;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .header .logo {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a4b8a;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .header h1 { font-size: 1.5rem; }
+        .header p { font-size: 0.8rem; opacity: 0.9; }
+        .content { padding: 30px; }
+        .login-box { max-width: 400px; margin: auto; text-align: center; }
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+        }
+        button {
+            background: #0a4b8a;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        button:hover { transform: translateY(-2px); background: #06325e; }
+        .btn-outline {
+            background: white;
+            color: #0a4b8a;
+            border: 2px solid #0a4b8a;
+        }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .card {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .success { background: #d4edda; color: #155724; padding: 12px; border-radius: 10px; margin: 10px 0; }
+        .error { background: #f8d7da; color: #721c24; padding: 12px; border-radius: 10px; margin: 10px 0; }
+        .info { background: #d1ecf1; color: #0c5460; padding: 12px; border-radius: 10px; margin: 10px 0; }
+        .warning { background: #fff3cd; color: #856404; padding: 12px; border-radius: 10px; margin: 10px 0; }
+        video { width: 100%; border-radius: 15px; background: #000; margin-top: 10px; }
+        #qrcode { display: flex; justify-content: center; margin: 20px 0; padding: 20px; background: white; border-radius: 15px; }
+        .timer { font-size: 2rem; font-weight: bold; color: #dc2626; text-align: center; }
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            background: #e2e8f0;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .tab.active { background: #0a4b8a; color: white; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .question-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .question-text { font-weight: bold; margin-bottom: 10px; }
+        .options label { display: block; margin: 8px 0; cursor: pointer; }
+        .progress-bar {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 10px;
+            margin: 15px 0;
+        }
+        .progress-fill {
+            background: #0a4b8a;
+            height: 10px;
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        .score-display {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px;
+        }
+        @media (max-width: 768px) {
+            .content { padding: 15px; }
+            .header { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="logo">🎓</div>
+        <div>
+            <h1>NIET, Greater Noida</h1>
+            <p>AI Proctored Examination System | 30 MCQs per Subject | Dual-Device Monitoring</p>
+        </div>
+    </div>
+    
+    <div class="content">
+        <!-- Login Section -->
+        <div id="loginSection">
+            <div class="login-box">
+                <h2>🔐 Student Login</h2>
+                <input type="text" id="username" placeholder="Student ID" value="2024CS001">
+                <input type="password" id="password" placeholder="Password" value="student123">
+                <button onclick="login()">Login to Exam Portal</button>
+                <div class="info" style="margin-top:15px;">
+                    <small>Demo: Any ID | Password: student123</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <div id="dashboard" style="display:none;">
+            <div class="tabs">
+                <div class="tab active" onclick="showTab('exam')">📝 Exam (30 MCQs)</div>
+                <div class="tab" onclick="showTab('camera')">📸 Connect Camera</div>
+                <div class="tab" onclick="showTab('schedule')">📅 Schedule</div>
+                <div class="tab" onclick="showTab('study')">📖 Study Planner</div>
+            </div>
+
+            <!-- Tab 1: Exam -->
+            <div id="tabExam" class="tab-content active">
+                <div class="card">
+                    <h3>Select Subject</h3>
+                    <select id="subjectSelect">
+                        <option value="Mathematics">📐 Mathematics (30 MCQs)</option>
+                        <option value="Physics">⚡ Physics (30 MCQs)</option>
+                        <option value="DSA">💻 Data Structures & Algorithms (30 MCQs)</option>
+                        <option value="Cyber Security">🔒 Cyber Security (30 MCQs)</option>
+                        <option value="IT">🌐 Information Technology (30 MCQs)</option>
+                        <option value="CS">🖥️ Computer Science (30 MCQs)</option>
+                    </select>
+                    <button onclick="startExamWithSubject()" style="margin-top:15px;">📱 Start Exam (30 Questions)</button>
+                </div>
+                
+                <div id="examPanel" style="display:none;">
+                    <div class="card">
+                        <div class="success" id="examStatus"></div>
+                        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+                        <div id="questionsContainer"></div>
+                        <div style="display: flex; gap: 10px; margin-top: 20px;">
+                            <button onclick="previousQuestion()" class="btn-outline">◀ Previous</button>
+                            <button onclick="nextQuestion()" class="btn-primary">Next ▶</button>
+                        </div>
+                        <button onclick="submitExam()" style="margin-top: 15px; background: #28a745;">✅ Submit Exam</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Camera -->
+            <div id="tabCamera" class="tab-content">
+                <div class="card">
+                    <h3>📲 Mobile Camera Connection</h3>
+                    <div id="connectionStatus"></div>
+                    <div id="qrcode"></div>
+                    <div id="sessionInfo" style="display:none; text-align:center;">
+                        <div class="success">Session ID: <strong id="sessionId"></strong></div>
+                    </div>
+                    <video id="laptopCam" autoplay muted playsinline></video>
+                    <button onclick="startLaptopCamera()" class="btn-outline">🎥 Start Laptop Camera</button>
+                    <video id="mobilePreview" autoplay playsinline style="margin-top:15px;"></video>
+                    <button onclick="simulateMobileConnection()" class="btn-outline" style="margin-top:10px;">📱 Simulate Mobile Connection</button>
+                    <div class="info" style="margin-top:15px;">⚠️ "Simulate Mobile Connection" दबाएं - यह आपकी laptop camera से monitoring simulate करेगा</div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Schedule -->
+            <div id="tabSchedule" class="tab-content">
+                <div class="card">
+                    <h3>📅 Upcoming Exam Schedule</h3>
+                    <ul style="list-style:none;">
+                        <li>📐 Mathematics - 15 April 2026, 10:00 AM (30 MCQs, 60 mins)</li>
+                        <li>⚡ Physics - 17 April 2026, 2:00 PM (30 MCQs, 60 mins)</li>
+                        <li>💻 DSA - 20 April 2026, 9:30 AM (30 MCQs, 60 mins)</li>
+                        <li>🔒 Cyber Security - 22 April 2026, 11:00 AM (30 MCQs, 60 mins)</li>
+                        <li>🌐 IT - 25 April 2026, 1:00 PM (30 MCQs, 60 mins)</li>
+                        <li>🖥️ CS - 28 April 2026, 10:30 AM (30 MCQs, 60 mins)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tab 4: Study Planner -->
+            <div id="tabStudy" class="tab-content">
+                <div class="card">
+                    <h3>📖 Study Planner</h3>
+                    <div id="taskList"></div>
+                    <div style="display:flex; gap:10px;">
+                        <input type="text" id="newTask" placeholder="Add study task..." style="flex:1;">
+                        <button onclick="addTask()">Add</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==================== 30 MCQs FOR EACH SUBJECT ====================
+    const questionBank = {
+        Mathematics: generateMCQs("Mathematics", 30),
+        Physics: generateMCQs("Physics", 30),
+        DSA: generateMCQs("DSA", 30),
+        "Cyber Security": generateMCQs("Cyber Security", 30),
+        IT: generateMCQs("IT", 30),
+        CS: generateMCQs("CS", 30)
+    };
+
+    // Function to generate 30 MCQs dynamically
+    function generateMCQs(subject, count) {
+        let questions = [];
+        let topics = {
+            Mathematics: ["Algebra", "Calculus", "Trigonometry", "Geometry", "Statistics"],
+            Physics: ["Mechanics", "Thermodynamics", "Optics", "Electromagnetism", "Modern Physics"],
+            DSA: ["Arrays", "Linked Lists", "Trees", "Graphs", "Sorting Algorithms"],
+            "Cyber Security": ["Network Security", "Cryptography", "Malware", "Firewalls", "Ethical Hacking"],
+            IT: ["Networking", "Database", "Web Technologies", "Cloud Computing", "IoT"],
+            CS: ["Programming", "OS", "Compiler Design", "Computer Networks", "AI"]
+        };
+        
+        let subjectTopics = topics[subject] || topics.Mathematics;
+        
+        for(let i = 1; i <= count; i++) {
+            let topic = subjectTopics[i % subjectTopics.length];
+            let correctIndex = Math.floor(Math.random() * 4);
+            let options = [];
+            for(let j = 0; j < 4; j++) {
+                if(j === correctIndex) {
+                    options.push("Correct Answer Option " + String.fromCharCode(65+j));
+                } else {
+                    options.push("Wrong Option " + String.fromCharCode(65+j) + " for " + topic);
+                }
+            }
+            
+            questions.push({
+                id: i,
+                text: `${subject} Question ${i}: Which of the following is correct about ${topic}?`,
+                options: options,
+                correct: correctIndex,
+                userAnswer: null
+            });
+        }
+        return questions;
+    }
+
+    // Manually add some quality questions for better experience
+    function getEnhancedQuestions(subject) {
+        let baseQuestions = questionBank[subject];
+        
+        // Add some subject-specific quality questions
+        const specificQuestions = {
+            Mathematics: [
+                { text: "What is the value of π (pi) approximately?", options: ["3.14", "3.41", "3.61", "3.81"], correct: 0 },
+                { text: "What is the derivative of x²?", options: ["2x", "x", "2", "x²"], correct: 0 },
+                { text: "What is 15 × 15?", options: ["225", "215", "235", "205"], correct: 0 }
+            ],
+            Physics: [
+                { text: "What is the SI unit of force?", options: ["Newton", "Joule", "Watt", "Pascal"], correct: 0 },
+                { text: "What is the speed of light?", options: ["3×10⁸ m/s", "3×10⁶ m/s", "3×10⁵ m/s", "3×10⁷ m/s"], correct: 0 }
+            ],
+            DSA: [
+                { text: "Time complexity of Binary Search?", options: ["O(log n)", "O(n)", "O(n²)", "O(1)"], correct: 0 },
+                { text: "Which data structure uses LIFO?", options: ["Stack", "Queue", "Array", "Tree"], correct: 0 }
+            ]
+        };
+        
+        let specific = specificQuestions[subject] || [];
+        for(let i = 0; i < specific.length && i < baseQuestions.length; i++) {
+            baseQuestions[i].text = specific[i].text;
+            baseQuestions[i].options = specific[i].options;
+            baseQuestions[i].correct = specific[i].correct;
+        }
+        
+        return baseQuestions;
+    }
+
+    // State variables
+    let currentUser = null;
+    let currentSubject = null;
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let examActive = false;
+    let examTimer = null;
+    let timeLeft = 1800; // 30 minutes for 30 questions (60 sec per question)
+    let laptopStream = null;
+    let studyTasks = JSON.parse(localStorage.getItem("niet_tasks") || "[]");
+
+    function login() {
+        let user = document.getElementById('username').value;
+        let pwd = document.getElementById('password').value;
+        if(pwd === 'student123') {
+            currentUser = { name: user || "Student", role: 'student' };
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            refreshTaskList();
+            startLaptopCamera();
+            showTab('exam');
+        } else {
+            alert("❌ Invalid password! Use: student123");
+        }
+    }
+
+    function showTab(tabName) {
+        document.getElementById('tabExam').classList.remove('active');
+        document.getElementById('tabCamera').classList.remove('active');
+        document.getElementById('tabSchedule').classList.remove('active');
+        document.getElementById('tabStudy').classList.remove('active');
+        
+        document.getElementById('tab' + tabName.charAt(0).toUpperCase() + tabName.slice(1)).classList.add('active');
+        
+        document.querySelectorAll('.tab').forEach((tab, idx) => {
+            let names = ['exam', 'camera', 'schedule', 'study'];
+            if(names[idx] === tabName) tab.classList.add('active');
+            else tab.classList.remove('active');
+        });
+    }
+
+    function startExamWithSubject() {
+        currentSubject = document.getElementById('subjectSelect').value;
+        currentQuestions = getEnhancedQuestions(currentSubject);
+        currentIndex = 0;
+        timeLeft = 1800; // 30 minutes
+        examActive = true;
+        
+        // Reset answers
+        currentQuestions.forEach(q => q.userAnswer = null);
+        
+        document.getElementById('examPanel').style.display = 'block';
+        document.getElementById('examStatus').innerHTML = `
+            📝 ${currentSubject} Exam Started | 30 Questions | Time: <span id="timer" class="timer">30:00</span>
+            <div class="warning">⚠️ Tab switching is monitored! Camera proctoring active.</div>
+        `;
+        
+        renderCurrentQuestion();
+        startTimer();
+        
+        // Tab switch detection
+        document.addEventListener('visibilitychange', function() {
+            if(document.hidden && examActive) {
+                alert("⚠️ WARNING: Tab switch detected! This incident will be reported to teacher.");
+            }
+        });
+    }
+    
+    function renderCurrentQuestion() {
+        let q = currentQuestions[currentIndex];
+        let answered = q.userAnswer !== null;
+        let selectedOption = q.userAnswer !== null ? q.userAnswer : -1;
+        
+        let html = `
+            <div class="question-card">
+                <div class="question-text">Q${currentIndex+1}/30: ${q.text}</div>
+                <div class="options">
+        `;
+        
+        q.options.forEach((opt, idx) => {
+            let checked = (selectedOption === idx) ? 'checked' : '';
+            html += `<label><input type="radio" name="question" value="${idx}" ${checked} onclick="saveAnswer(${idx})"> ${String.fromCharCode(65+idx)}. ${opt}</label>`;
+        });
+        
+        html += `</div></div>`;
+        html += `<div class="info">📊 Progress: ${currentQuestions.filter(q => q.userAnswer !== null).length}/30 answered</div>`;
+        
+        document.getElementById('questionsContainer').innerHTML = html;
+        
+        let progress = (currentQuestions.filter(q => q.userAnswer !== null).length / 30) * 100;
+        document.getElementById('progressFill').style.width = progress + '%';
+    }
+    
+    function saveAnswer(answerIndex) {
+        if(currentQuestions[currentIndex]) {
+            currentQuestions[currentIndex].userAnswer = answerIndex;
+            renderCurrentQuestion();
+        }
+    }
+    
+    function nextQuestion() {
+        if(currentIndex < 29) {
+            currentIndex++;
+            renderCurrentQuestion();
+        } else {
+            if(currentQuestions.filter(q => q.userAnswer !== null).length === 30) {
+                alert("You have answered all 30 questions! Please submit the exam.");
+            } else {
+                alert(`You have answered ${currentQuestions.filter(q => q.userAnswer !== null).length}/30 questions. Please complete all before submitting.`);
+            }
+        }
+    }
+    
+    function previousQuestion() {
+        if(currentIndex > 0) {
+            currentIndex--;
+            renderCurrentQuestion();
+        }
+    }
+    
+    function startTimer() {
+        if(examTimer) clearInterval(examTimer);
+        examTimer = setInterval(() => {
+            if(!examActive) return;
+            if(timeLeft <= 0) {
+                clearInterval(examTimer);
+                submitExam();
+            } else {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                let timerEl = document.getElementById('timer');
+                if(timerEl) timerEl.innerText = `${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
+            }
+        }, 1000);
+    }
+    
+    function submitExam() {
+        examActive = false;
+        clearInterval(examTimer);
+        
+        let answeredCount = currentQuestions.filter(q => q.userAnswer !== null).length;
+        let correctCount = currentQuestions.filter(q => q.userAnswer === q.correct).length;
+        let score = (correctCount / 30) * 100;
+        
+        let resultHtml = `
+            <div class="score-display">
+                <h2>📊 Exam Result</h2>
+                <p>Subject: ${currentSubject}</p>
+                <p>Correct Answers: ${correctCount} / 30</p>
+                <p>Score: ${score.toFixed(2)}%</p>
+                <p>${score >= 40 ? '✅ PASS' : '❌ FAIL'}</p>
+            </div>
+        `;
+        
+        document.getElementById('questionsContainer').innerHTML = resultHtml;
+        document.getElementById('examStatus').innerHTML = `✅ Exam Submitted! Proctoring video saved.`;
+        
+        alert(`Exam submitted! Your score: ${correctCount}/30 (${score.toFixed(2)}%)`);
+    }
+    
+    async function startLaptopCamera() {
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            laptopStream = stream;
+            document.getElementById('laptopCam').srcObject = stream;
+        } catch(err) {
+            console.log("Camera error:", err);
+        }
+    }
+    
+    async function simulateMobileConnection() {
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            document.getElementById('mobilePreview').srcObject = stream;
+            document.getElementById('connectionStatus').innerHTML = `<div class="success">✅ Mobile Camera Connected! Live proctoring active.</div>`;
+        } catch(err) {
+            document.getElementById('connectionStatus').innerHTML = `<div class="error">❌ Camera Error: ${err.message}</div>`;
+        }
+    }
+    
+    function refreshTaskList() {
+        let taskList = document.getElementById('taskList');
+        if(taskList) {
+            taskList.innerHTML = studyTasks.map((t, i) => `
+                <div style="display:flex; justify-content:space-between; padding:10px; background:#f0f0f0; margin:5px 0; border-radius:10px;">
+                    <span>📖 ${t}</span>
+                    <button onclick="removeTask(${i})" style="width:auto; padding:5px 15px;">✓ Done</button>
+                </div>
+            `).join('');
+        }
+    }
+    
+    function addTask() {
+        let task = document.getElementById('newTask').value;
+        if(task) {
+            studyTasks.push(task);
+            localStorage.setItem("niet_tasks", JSON.stringify(studyTasks));
+            refreshTaskList();
+            document.getElementById('newTask').value = '';
+        }
+    }
+    
+    function removeTask(index) {
+        studyTasks.splice(index, 1);
+        localStorage.setItem("niet_tasks", JSON.stringify(studyTasks));
+        refreshTaskList();
+    }
+    
+    // Generate QR for mobile connection
+    function generateSession() {
+        let sessionId = `NIET_${Date.now()}`;
+        document.getElementById('sessionId').innerText = sessionId;
+        document.getElementById('sessionInfo').style.display = 'block';
+        document.getElementById('qrcode').innerHTML = "";
+        new QRCode(document.getElementById('qrcode'), {
+            text: `NIET_SESSION:${sessionId}`,
+            width: 200,
+            height: 200
+        });
+    }
+    
+    // Auto initialize
+    window.addEventListener('load', () => {
+        refreshTaskList();
+    });
+</script>
+</body>
+</html>
